@@ -656,7 +656,7 @@ Tclh_ObjFromWinChars(Tclh_LibContext *tclhCtxP, WCHAR *wsP, Tcl_Size numChars)
      */
     Tcl_DString ds;
     Tclh_ReturnCode ret;
-    ret = Tcl_ExternalToUtfDStringEx(tclhCtxP->interp,
+    ret = Tcl_ExternalToUtfDStringEx(tclhCtxP ? tclhCtxP->interp : NULL,
                                      enc,
                                      (char *)wsP,
                                      numChars < 0 ? -1 : numChars * sizeof(WCHAR),
