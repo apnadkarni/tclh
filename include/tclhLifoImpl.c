@@ -62,7 +62,7 @@ completely restored when popping a mark by simply making the previous
 mark the topmost (current) mark.
 */
 
-typedef struct Tclh_LifoMarkInfo {
+struct Tclh_LifoMarkInfo {
     TLH_ALIGN(16)
     int lm_magic; /* Must be first. Only used in debug mode */
 #define TCLH_LIFO_MARK_MAGIC 0xa0193d4f
@@ -78,7 +78,7 @@ typedef struct Tclh_LifoMarkInfo {
     Tclh_LifoChunk *lm_chunks;     /* Current chunk used for allocation
                                         and the head of the chunk list */
     void *        lm_freeptr;    /* Ptr to unused space */
-} Tclh_LifoMarkInfo;
+};
 
 int
 Tclh_LifoInit(Tclh_Lifo *l,

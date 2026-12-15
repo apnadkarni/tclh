@@ -7,10 +7,10 @@
 
 #include "tclhBase.h"
 
-typedef struct TclhPointerRegistry TclhPointerRegistry;
+struct TclhPointerRegistry;
 struct Tclh_LibContext {
     Tcl_Interp *interp;
-    TclhPointerRegistry *pointerRegistryP; /* PointerLib */
+    struct TclhPointerRegistry *pointerRegistryP; /* PointerLib */
     Tcl_HashTable *atomRegistryP;          /* AtomLib */
 #if defined(_WIN32)
     Tcl_Encoding encWinChar;               /* EncodingLib */
