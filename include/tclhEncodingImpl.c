@@ -113,10 +113,13 @@ Tclh_ExternalToUtf(Tcl_Interp *interp,
                                    &dstChunkChars);
 
         srcRead += srcChunkRead;
+        srcLen -= srcChunkRead;
+        assert(srcLen >= 0);
         dstWrote += dstChunkWrote;
         assert(dstChunkWrote <= dstChunkCapacity);
         dstCapacity -= dstChunkWrote;
         dstChars += dstChunkChars;
+	flags &= ~TCL_ENCODING_START;
 
         /*
          * Stop the loop when either
@@ -129,7 +132,7 @@ Tclh_ExternalToUtf(Tcl_Interp *interp,
         switch (result) {
         case TCL_OK:
         case TCL_CONVERT_MULTIBYTE:
-            if (srcLen > srcRead) {
+            if (srcLen > 0) {
                 break; /* More input, keep looping */
             }
             /* FALLTHRU - no more input */
